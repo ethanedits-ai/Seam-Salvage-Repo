@@ -1,0 +1,6 @@
+{
+  "name": "Ethan's Seam Salvage",
+  "description": "Handmade sewing, upcycled denim & cargo builds, and custom hardware storefront styled as an early-2000s Y2K craft zine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

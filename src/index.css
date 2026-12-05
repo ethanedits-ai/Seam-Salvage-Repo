@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Chakra Petch', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'Space Mono', ui-monospace, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color: #eef2f9;
+    background-color: #090c12;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #090c12;
+    /* Subtle salvaged-denim twill & terminal grid texture */
+    background-image:
+      repeating-linear-gradient(
+        135deg,
+        rgba(56, 189, 248, 0.03) 0px,
+        rgba(56, 189, 248, 0.03) 1px,
+        transparent 1px,
+        transparent 6px
+      ),
+      linear-gradient(to bottom, #090c12 0%, #0e1420 55%, #090c12 100%);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Enforce 16px minimum font-size on form controls to prevent iOS auto-zoom */
+input,
+textarea,
+select {
+  font-size: 16px !important;
+  line-height: 1.4;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono-retro {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle CRT scanline texture overlay */
+.crt-scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.14) 3px,
+    rgba(0, 0, 0, 0.14) 4px
+  );
+  opacity: 0.35;
+}
+
+/* Underground forum & chromatic glitch border surfaces */
+.forum-panel {
+  background-color: #111724;
+  border: 1px solid #2b3852;
+  border-radius: 6px;
+  box-shadow:
+    -2px 0 0 rgba(56, 189, 248, 0.35),
+    2px 0 0 rgba(244, 63, 142, 0.35),
+    0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.forum-panel-denim {
+  background-color: #161f30;
+  border: 1px solid #354769;
+  border-radius: 6px;
+  box-shadow:
+    -2px 0 0 rgba(184, 255, 60, 0.3),
+    2px 0 0 rgba(56, 189, 248, 0.3),
+    0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.glitch-title {
+  text-shadow:
+    -1.5px 0 rgba(56, 189, 248, 0.55),
+    1.5px 0 rgba(244, 63, 142, 0.55);
+}
+
+/* Marquee animation with pause-on-hover and reduced-motion support */
+@keyframes zine-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: zine-marquee 30s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .crt-scanlines {
+    display: none;
+  }
+}
+
+/* Retro terminal scrollbar for shoutbox */
+.zine-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+.zine-scroll::-webkit-scrollbar-track {
+  background: #0d121c;
+  border-radius: 4px;
+}
+.zine-scroll::-webkit-scrollbar-thumb {
+  background: #354769;
+  border-radius: 4px;
+}
+.zine-scroll::-webkit-scrollbar-thumb:hover {
+  background: #4b628f;
+}
